@@ -162,3 +162,27 @@
 .of-pop-x { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: rgba(255, 255, 255, .1); color: #fff; }
 .of-pop-x .i { width: 18px; height: 18px; }
 @media (prefers-reduced-motion: reduce) { .of-big, .of-pop-pct { animation: none; } }
+
+/* ───────── Copa Navidad: ocupa el lugar de la tienda cuando está encendida (panel → Copa Navidad) ───────── */
+.door-copa { display: none; clip-path: polygon(6vw 0, 100% 0, 100% 100%, 0 100%); margin-left: -3vw; padding-left: calc(clamp(28px, 4vw, 64px) + 4vw); }
+html.con-copa .door-copa { display: flex; }
+html.con-copa .door-tienda { display: none; }
+html.con-copa .door-torneo { clip-path: polygon(0 0, 100% 0, calc(100% - 6vw) 100%, 0 100%); margin-right: -3vw; }
+html.con-copa .door-torneo:hover { flex-grow: 1.35; }
+.door-copa .door-bg { background: radial-gradient(55% 50% at 62% 34%, rgba(242, 193, 78, .32), transparent 70%), radial-gradient(70% 60% at 10% 100%, rgba(19, 105, 61, .55), transparent 70%), linear-gradient(160deg, #6E0819 0%, #2A0610 45%, var(--n950) 85%); }
+.door-copa .door-bg::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(115deg, rgba(255, 255, 255, .04) 0 2px, transparent 2px 46px); }
+.door-copa .door-top { justify-content: space-between; align-items: stretch; }
+.door-trofeo { flex: 1 1 auto; min-width: 0; max-width: 340px; height: 100%; max-height: 300px; object-fit: contain; object-position: left center; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .55)) drop-shadow(0 0 40px rgba(242, 193, 78, .25)); animation: flota 6s ease-in-out infinite; }
+.door-copa .door-logo { align-self: flex-start; }
+.door-copa .door-ghost { -webkit-text-stroke-color: rgba(242, 193, 78, .1); }
+.door-escudos { display: flex; align-items: center; height: 34px; padding: 0 12px 0 6px; }
+.door-meta .door-escudos img { width: 30px; height: 30px; margin-left: -8px; border-radius: 50%; background: rgba(4, 5, 26, .8); box-shadow: 0 0 0 2px rgba(242, 193, 78, .7); padding: 2px; }
+.door-meta .door-escudos img:first-child { margin-left: 0; }
+.door-escudos b { margin-left: 8px; font-family: var(--tech); font-size: 12px; }
+@media (max-width: 760px) {
+  .door-copa { clip-path: polygon(0 7vw, 100% 0, 100% 100%, 0 100%); margin: 0; padding: calc(7vw + 26px) var(--gut) 40px; }
+  html.con-copa .door-torneo { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7vw), 0 100%); margin: 0 0 -7vw; }
+  .door-copa .door-top { flex-direction: row; align-items: center; min-height: 0; }
+  .door-trofeo { max-width: 190px; height: auto; max-height: 200px; }
+  .door-copa .door-logo { align-self: flex-start; }
+}

@@ -130,6 +130,22 @@
   SP.pausarFuera($('#split'));
   SP.pausarFuera($('.ribbon'));
 
+  // ───────── Copa Navidad: puerta junto a la del torneo con los escudos de los equipos inscritos ─────────
+  SP.cargar('sitio', () => {
+    const c = SP.copa();
+    if (!c) return;
+    const eq = SP.copaEquipos(c), cupos = +c.cupos || 0;
+    $('#door-copa-titulo').innerHTML = SP.copaTitulo(c.nombre);
+    $('#door-copa-eyebrow').textContent = c.etiqueta || 'Próximo torneo';
+    if (c.lema) $('#door-copa-txt').textContent = c.lema;
+    if (c.logo) $('#door-copa-logo').src = c.logo;
+    const meta = [];
+    if (eq.length) meta.push(`<span class="door-escudos">${eq.slice(0, 6).map(e => `<img src="${esc(e.escudo || 'assets/img/logos/seven-pro-league.png')}" alt="" title="${esc(e.nombre)}">`).join('')}<b>${eq.length}${cupos ? '/' + cupos : ''} ${eq.length === 1 ? 'equipo' : 'equipos'}</b></span>`);
+    else meta.push('<span>🎄 Inscripciones abiertas</span>');
+    if (c.inicio) meta.push(`<span>📅 ${esc(c.inicio)}</span>`);
+    $('#door-copa-meta').innerHTML = meta.join('');
+  });
+
   // ───────── oferta de lanzamiento: banner grande + ventana al entrar + cuenta regresiva ─────────
   let reloj = null;
   SP.cargar('sitio', st => {

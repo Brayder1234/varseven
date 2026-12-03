@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es-CO" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Copa Navidad · Seven Pro League</title>
+<meta name="description" content="Copa Navidad de la Seven Pro League: los equipos inscritos, cupos, fechas y premios. Inscribe tu equipo por WhatsApp.">
+<meta name="theme-color" content="#04051A">
+<meta property="og:title" content="Copa Navidad · Seven Pro League">
+<meta property="og:image" content="assets/img/torneo/trofeo.webp">
+<link rel="icon" type="image/png" href="assets/img/logos/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/logos/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Barlow:wght@400;500;600;700&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://sevenpro-api.sarmientobrayder10.workers.dev" crossorigin>
+<link rel="stylesheet" href="assets/css/app.css?v=20261203a">
+<link rel="stylesheet" href="assets/css/copa.css?v=20261203a">
+<script>document.documentElement.classList.replace('no-js', 'js')</script>
+<link rel="stylesheet" href="assets/css/navidad.css?v=20261120a">
+<!-- temporada de Navidad: solo cambia el estilo; se quita sola el 7 de enero (?navidad=0 la apaga, ?navidad=1 la fuerza) -->
+<script>(function (q) { if (/[?&]navidad=1/.test(q) || (!/[?&]navidad=0/.test(q) && Date.now() < Date.UTC(2027, 0, 7, 5))) document.documentElement.classList.add('navidad'); })(location.search)</script>
+<script src="assets/js/navidad.js?v=20261120a" defer></script>
+</head>
+<body data-page="copa">
+<main>
+  <!-- Copa Navidad: todo se llena desde el panel → Copa Navidad -->
+  <section class="page-hero c-hero">
+    <span class="hero-ghost display" aria-hidden="true">COPA</span>
+    <div class="wrap c-hero-in">
+      <div class="c-trofeo"><img src="assets/img/torneo/trofeo.webp" alt="" width="360" height="360"><img class="c-logo" id="c-logo" src="assets/img/logos/seven-pro-league.png" alt="Seven Pro League"></div>
+      <div>
+        <p class="crumbs"><a href="index.html">Inicio</a> / <span id="c-crumb">Copa Navidad</span></p>
+        <p class="eyebrow c-eyebrow" id="c-eyebrow">Próximo torneo</p>
+        <h1 class="display h1" id="c-nombre">Copa <span class="accent">Navidad</span></h1>
+        <p class="lead" id="c-lema">El torneo de fin de año de la Seven Pro League.</p>
+        <div class="t-stats c-stats" id="c-stats"></div>
+        <div class="c-btns">
+          <a class="btn btn-wa" id="c-inscribir" href="#" target="_blank" rel="noopener">Inscribir mi equipo</a>
+          <a class="btn btn-ghost" href="#equipos">Ver equipos</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="equipos">
+    <div class="wrap">
+      <div class="head">
+        <div class="r"><p class="eyebrow" id="eq-sub">Ya están adentro</p><h2 class="display h2">Equipos <span class="grad">inscritos</span></h2></div>
+        <p class="lead r" id="eq-nota">Cada equipo que se inscribe aparece aquí con su escudo.</p>
+      </div>
+      <div class="c-cupo r" id="c-cupo" hidden><div class="c-cupo-bar"><i id="c-cupo-i"></i></div><span id="c-cupo-txt"></span></div>
+      <div class="c-equipos" id="c-equipos"><div class="sk" style="height:220px"></div></div>
+    </div>
+  </section>
+
+  <section class="sec sec-light cut-top" id="info" hidden>
+    <div class="wrap">
+      <div class="head"><div class="r"><p class="eyebrow">Lo que hay que saber</p><h2 class="display h2">La <span style="color:var(--blue)">copa</span></h2></div></div>
+      <div class="c-info" id="c-info"></div>
+    </div>
+  </section>
+
+  <section class="sec sec-blue cut-top" id="sumate">
+    <div class="wrap c-cta">
+      <div class="r"><p class="eyebrow" style="color:var(--cyan-2)">¿Tu equipo todavía no está?</p><h2 class="display h2">Asegura tu <span class="accent">cupo</span></h2>
+        <p class="lead" style="color:rgba(255,255,255,.85);margin-top:14px">Escríbenos por WhatsApp con el nombre de tu equipo y te contamos cómo terminar la inscripción.</p></div>
+      <a class="btn btn-light r" id="c-inscribir-2" href="#" target="_blank" rel="noopener">Inscribir mi equipo <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
+</main>
+<script src="assets/js/app.js?v=20261203a"></script>
+<script src="assets/js/copa.js?v=20261203a"></script>
+</body>
+</html>

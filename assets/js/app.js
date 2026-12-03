@@ -219,15 +219,25 @@ SP.unlock = () => { if (--locks > 0) return; locks = 0; document.body.classList.
 // ───────── estructura común: barra de avisos, cabecera, menú, pie, bolsa ─────────
 // tienda visible u oculta (panel → Tienda → Mostrar u ocultar); se aplica con lo guardado antes de pintar para que no parpadee
 SP.tiendaVisible = () => (SP.sitio || SP.store.get('sp:sitio', null))?.tienda?.visible !== false;
+// próximo torneo (panel → Copa Navidad): equipos inscritos con escudo; null si está apagado
+SP.copa = () => { const c = (SP.sitio || SP.store.get('sp:sitio', null))?.copa; return c && c.visible !== false ? c : null; };
+SP.copaEquipos = c => (c?.equipos || []).filter(e => e.nombre && e.visible !== false);
+// título con la última palabra resaltada: "Copa <span>Navidad</span>"
+SP.copaTitulo = (nombre, cls = 'grad') => { const w = String(nombre || 'Copa Navidad').trim().split(/\s+/), u = w.pop(); return `${w.length ? SP.esc(w.join(' ')) + ' ' : ''}<span class="${cls}">${SP.esc(u)}</span>`; };
+SP.copaWA = c => c?.enlace || SP.wa(SP.sitio?.tienda?.whatsapp || '573112204194', `Hola ${SP.marca()} 👋, quiero inscribir mi equipo a la ${c?.nombre || 'Copa Navidad'} 🎄⚽\n\nNombre del equipo: `);
 SP.aplicarTienda = () => {
-  const oculta = !SP.tiendaVisible();
+  const oculta = !SP.tiendaVisible(), copa = SP.copa();
   document.documentElement.classList.toggle('sin-tienda', oculta);
+  document.documentElement.classList.toggle('con-copa', !!copa);
+  if (!copa && document.body.dataset.page === 'copa') { location.replace('index.html'); return; }
+  if (copa?.nombre) document.querySelectorAll('a[data-k="copa"]').forEach(a => { a.firstChild.textContent = copa.nombre; });
   if (oculta && ['tienda', 'guia'].includes(document.body.dataset.page)) { location.replace('index.html'); return; }
   let n = 0;
   document.querySelectorAll('#menu nav a').forEach(a => { if (getComputedStyle(a).display !== 'none') a.querySelector('small').textContent = '0' + ++n; });
 };
 document.documentElement.classList.toggle('sin-tienda', !SP.tiendaVisible());
-const PAGINAS = [['inicio', 'index.html', 'Inicio'], ['torneo', 'torneo.html', 'Torneo'], ['tienda', 'tienda.html', 'Tienda'], ['guia', 'guia.html', 'Guía'], ['patro', 'index.html#patrocinadores', 'Patrocinadores']];
+document.documentElement.classList.toggle('con-copa', !!SP.copa());
+const PAGINAS = [['inicio', 'index.html', 'Inicio'], ['torneo', 'torneo.html', 'Torneo'], ['copa', 'copa.html', 'Copa Navidad'], ['tienda', 'tienda.html', 'Tienda'], ['guia', 'guia.html', 'Guía'], ['patro', 'index.html#patrocinadores', 'Patrocinadores']];
 const pagina = document.body.dataset.page;
 document.body.insertAdjacentHTML('afterbegin', `
   <div class="topbar" aria-hidden="true"><div class="topbar-track" id="topbar"></div></div>

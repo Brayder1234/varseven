@@ -1,0 +1,56 @@
+/* Copa Navidad: portada con la copa, equipos inscritos con escudo, cupos, datos y premios */
+.c-hero { padding-bottom: clamp(100px, 12vw, 160px); background: radial-gradient(50% 70% at 18% 40%, rgba(242, 193, 78, .3), transparent 70%), linear-gradient(135deg, #8E0C22 0%, #5A0716 45%, #0A3B22 100%); }
+.c-hero-in { display: grid; grid-template-columns: auto 1fr; gap: clamp(20px, 4vw, 56px); align-items: center; }
+.c-trofeo { position: relative; width: clamp(150px, 22vw, 320px); }
+.c-trofeo > img:first-child { width: 100%; height: auto; filter: drop-shadow(0 26px 40px rgba(0, 0, 0, .5)) drop-shadow(0 0 50px rgba(242, 193, 78, .3)); animation: flota 7s ease-in-out infinite; }
+.c-logo { position: absolute; right: -6%; bottom: 2%; width: 36%; height: auto; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .5)); }
+.c-eyebrow { color: #FFE3A1; margin-bottom: 6px; }
+.t-stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.t-stats div { padding: 10px 18px 12px; background: rgba(4, 5, 26, .35); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16); clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); }
+.t-stats b { display: block; font-family: var(--display); font-style: italic; font-weight: 900; font-size: 34px; line-height: 1; }
+.t-stats small { font-family: var(--tech); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #FFE3A1; }
+.c-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+
+/* cupos */
+.c-cupo { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; font-family: var(--tech); font-size: 13px; letter-spacing: .06em; color: var(--muted); }
+.c-cupo-bar { flex: 1; height: 8px; border-radius: 8px; background: var(--n800); overflow: hidden; }
+.c-cupo-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--cyan), var(--blue-2)); transform-origin: left; transition: transform 1.2s var(--ease); }
+
+/* equipos */
+.c-equipos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); gap: 14px; }
+.c-eq { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 0; padding: 22px 14px 18px; border-radius: var(--r); background: linear-gradient(170deg, var(--n850), var(--n900)); box-shadow: inset 0 0 0 1px var(--line); text-align: center; transition: transform .5s var(--spring), box-shadow .3s; }
+.c-eq:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 1px var(--line-2), 0 18px 36px -18px rgba(0, 0, 0, .7); }
+.c-eq-esc { display: grid; place-items: center; width: clamp(86px, 9vw, 112px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, .1), transparent 70%); }
+.c-eq-esc img { width: 88%; height: 88%; object-fit: contain; filter: drop-shadow(0 10px 16px rgba(0, 0, 0, .45)); }
+.c-eq figcaption { font-family: var(--display); font-weight: 800; font-style: italic; font-size: 20px; line-height: 1.05; text-transform: uppercase; overflow-wrap: anywhere; }
+.c-libre { background: transparent; box-shadow: inset 0 0 0 2px var(--line); border: 0; outline-offset: 4px; }
+.c-libre .c-eq-esc { box-shadow: inset 0 0 0 2px var(--line-2); background: none; }
+.c-libre .c-eq-esc span { font-family: var(--display); font-size: 44px; font-weight: 800; color: var(--dim); }
+.c-libre figcaption { color: var(--dim); font-size: 17px; }
+.c-libre:hover .c-eq-esc span, .c-libre:hover figcaption { color: var(--cyan); }
+.c-vacio { grid-column: 1 / -1; padding: 40px 24px; border-radius: var(--r); box-shadow: inset 0 0 0 2px var(--line); text-align: center; }
+.c-vacio b { font-family: var(--display); font-size: 30px; font-style: italic; text-transform: uppercase; }
+.c-vacio p { color: var(--muted); margin-top: 8px; }
+
+/* datos y premios */
+.c-info { display: grid; grid-template-columns: 1.3fr 1fr; gap: 18px; align-items: start; }
+.c-datos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.c-datos > div { padding: 20px; border-radius: var(--r); background: #fff; box-shadow: 0 14px 30px -20px rgba(10, 15, 46, .35); }
+.c-datos span { font-size: 22px; }
+.c-datos small { display: block; margin-top: 8px; font-family: var(--tech); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+.c-datos b { display: block; margin-top: 4px; font-size: 18px; }
+.c-premios { padding: 24px; border-radius: var(--r); background: var(--ink); color: #fff; }
+.c-premios h3 { font-size: 34px; font-style: italic; text-transform: uppercase; }
+.c-premios ol { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 10px; }
+.c-premios li { display: flex; align-items: center; gap: 14px; font-weight: 600; }
+.c-premios li span { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(140deg, #FFE3A1, #C8922A); color: var(--ink); font-size: 22px; font-style: italic; }
+
+.c-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+
+@media (max-width: 760px) {
+  .c-hero-in { grid-template-columns: 1fr; }
+  .c-trofeo { width: 150px; }
+  .c-equipos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .c-eq figcaption { font-size: 17px; }
+  .c-info { grid-template-columns: 1fr; }
+}
